@@ -1,0 +1,52 @@
+
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>User Activity Analytics</h2>
+
+<h3>Total Activities: {{ total_activities }}</h3>
+
+<h3>Action-wise Activity Report</h3>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Action</th>
+        <th>Total Count</th>
+    </tr>
+
+    {% for item in action_stats %}
+    <tr>
+        <td>{{ item.action }}</td>
+        <td>{{ item.total }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No activity found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<h3>User-wise Activity Report</h3>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>User ID</th>
+        <th>Total Activities</th>
+    </tr>
+
+    {% for item in user_stats %}
+    <tr>
+        <td>{{ item.user_id|default:"N/A" }}</td>
+        <td>{{ item.total }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No user activity found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

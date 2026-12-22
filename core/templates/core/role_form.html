@@ -1,0 +1,26 @@
+
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+{% if object %}
+    <h2>Edit Role</h2>
+{% else %}
+    <h2>Add New Role</h2>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    {% if object %}
+        <button type="submit">Update Role</button>
+    {% else %}
+        <button type="submit">Create Role</button>
+    {% endif %}
+
+    <a href="{% url 'roles' %}">Cancel</a>
+</form>
+
+{% endblock %}

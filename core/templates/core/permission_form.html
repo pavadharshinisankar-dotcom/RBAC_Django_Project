@@ -1,0 +1,26 @@
+
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+{% if object %}
+    <h2>Edit Permission</h2>
+{% else %}
+    <h2>Add New Permission</h2>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    {% if object %}
+        <button type="submit">Update Permission</button>
+    {% else %}
+        <button type="submit">Create Permission</button>
+    {% endif %}
+
+    <a href="{% url 'permissions' %}">Cancel</a>
+</form>
+
+{% endblock %}

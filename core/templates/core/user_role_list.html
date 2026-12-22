@@ -1,0 +1,39 @@
+
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>User-Role Management</h2>
+
+<a href="{% url 'add_user_role' %}">
+    <button type="button">Add User Role</button>
+</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Role</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for user_role in user_roles %}
+    <tr>
+        <td>{{ user_role.id }}</td>
+        <td>{{ user_role.user.username|default:"Unassigned" }}</td>
+        <td>{{ user_role.role.name }}</td>
+        <td>
+            <a href="{% url 'delete_user_role' user_role.id %}">Delete</a>
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="4">No user roles found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

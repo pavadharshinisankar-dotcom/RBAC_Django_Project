@@ -1,0 +1,39 @@
+
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>Permission Management</h2>
+
+<a href="{% url 'add_permission' %}">
+    <button type="button">Add New Permission</button>
+</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Permission Name</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for permission in permissions %}
+    <tr>
+        <td>{{ permission.id }}</td>
+        <td>{{ permission.name }}</td>
+        <td>
+            <a href="{% url 'edit_permission' permission.id %}">Edit</a> |
+            <a href="{% url 'delete_permission' permission.id %}">Delete</a>
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="3">No permissions found</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

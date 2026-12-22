@@ -1,0 +1,53 @@
+
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="dashboard-cards">
+
+    <div class="card">
+        <h3>Total Users</h3>
+        <p>{{ total_users }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Roles</h3>
+        <p>{{ total_roles }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Permissions</h3>
+        <p>{{ total_permissions }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Role Permissions</h3>
+        <p>{{ total_role_permissions }}</p>
+    </div>
+
+</div>
+
+<style>
+.dashboard-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #eeeeee;
+    padding: 25px;
+    width: 180px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card p {
+    font-size: 28px;
+    font-weight: bold;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h1>Delete Role Permission</h1>
+
+<p>Are you sure you want to delete this permission assignment?</p>
+
+<p>
+    <strong>Role:</strong> {{ object.role.name }}
+</p>
+
+<p>
+    <strong>Permission:</strong> {{ object.permission.name }}
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit">Yes, Delete</button>
+
+    <a href="{% url 'role_permissions' %}">
+        Cancel
+    </a>
+</form>
+
+{% endblock %}

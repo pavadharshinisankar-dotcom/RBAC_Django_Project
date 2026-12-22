@@ -1,0 +1,58 @@
+
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>Audit Reports</h2>
+<p>
+    <a href="{% url 'export_audit_pdf' %}">
+        Download PDF Report
+    </a>
+</p>
+<p>
+    <a href="{% url 'export_audit_excel' %}">
+        Download Excel Report
+    </a>
+</p>
+
+<form method="GET">
+    <label>Search by Action:</label>
+    <input
+        type="text"
+        name="action"
+        placeholder="Enter action name"
+        value="{{ request.GET.action }}"
+    >
+    <button type="submit">Generate Report</button>
+    <a href="{% url 'audit_reports' %}">Clear</a>
+</form>
+
+<br>
+
+<h3>Total Records: {{ audit_logs.count }}</h3>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Action</th>
+        <th>Details</th>
+        <th>Timestamp</th>
+    </tr>
+
+    {% for log in audit_logs %}
+    <tr>
+        <td>{{ log.id }}</td>
+        <td>{{ log.user_id|default:"N/A" }}</td>
+        <td>{{ log.action }}</td>
+        <td>{{ log.details }}</td>
+        <td>{{ log.timestamp }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No audit records found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

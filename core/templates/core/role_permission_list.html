@@ -1,0 +1,41 @@
+
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<h2>Role-Permission Management</h2>
+
+<a href="{% url 'add_role_permission' %}">
+    <button type="button">Add Role Permission</button>
+</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Role</th>
+        <th>Permission</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for item in role_permissions %}
+    <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.role.name }}</td>
+        <td>{{ item.permission.name }}</td>
+        <td>
+            <a href="{% url 'edit_role_permission' item.id %}">Edit</a> |
+            <a href="{% url 'delete_role_permission' item.id %}">Delete</a>
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="4">No role permissions found</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RBAC Management System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        .navbar {
+            background: #222;
+            color: white;
+            padding: 15px;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            background: #333;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+        }
+
+        .sidebar a:hover {
+            background: #555;
+        }
+
+        .content {
+            padding: 20px;
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>RBAC Management System</h2>
+    </div>
+
+    <div class="container">
+
+        <div class="sidebar">
+            <h3>Menu</h3>
+
+            {% for item in menu_items %}
+                <a href="{{ item.url }}">{{ item.name }}</a>
+            {% empty %}
+                <p>No menu items available.</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+
+</body>
+</html>
